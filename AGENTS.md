@@ -29,6 +29,14 @@ Jeder Stack hat dieselben Befehle, egal welche Programmiersprache:
 | Container bauen / starten      | `make docker-build` / `make docker-run` |
 | Repo-weite Checks              | `pre-commit run --all-files` |
 
+## Arbeit über Issues (Scrum)
+
+Agil nach Scrum, die GitHub-Issues sind das Backlog:
+
+- Jedes Thema wird als Issue eingetragen (vorhandenes passendes nutzen, sonst neu anlegen; je Thema ein Issue). Ohne Issue keine Umsetzung.
+- Sprints werden aus den offenen Issues geplant.
+- Der Pull Request verweist auf sein Issue (`Closes #…`); bei Teillieferungen `Refs #…` und den offenen Rest im Issue festhalten.
+
 ## Konventionen
 
 - Commits nach [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:` …).
