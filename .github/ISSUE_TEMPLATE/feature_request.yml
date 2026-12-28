@@ -1,7 +1,7 @@
 name: Feature vorschlagen
 description: Idee für eine neue Funktion oder Verbesserung.
 title: "feat: "
-labels: ["type: feature", "status: triage"]
+labels: ["enhancement", "status: triage"]
 body:
   - type: textarea
     id: problem

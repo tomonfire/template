@@ -6,9 +6,18 @@ Gilt bei `/team sprint` und für den zeitgesteuerten Lauf. Tafel = das GitHub Pr
 ## Tafel und Labels
 
 Status, Priorität, Story Points und Sprint führt das Team **immer als Label am Issue** (fehlende Labels anlegen):
-`status:backlog|sprint|in-arbeit|review`, `prio:hoch|mittel|niedrig`, `sp:<n>`, `sprint:<N>`; je Art höchstens eines,
-„Fertig“ = Issue geschlossen. „Status X“ unten heißt: Label setzen. Die Cloud erreicht GitHub Projects nicht; dort
+`status: backlog|sprint|in progress|review`, `priority: high|medium|low`, `sp: <n>`, `sprint: <N>`; je Art höchstens eines,
+„Fertig“ = Issue geschlossen. Dazu immer genau ein Typ: `epic`, `story`, `task`, `bug`, `enhancement`, `spike`,
+`tech-debt` oder `documentation`. Nur die Labels aus `.github/labels.yml` verwenden (außer `sprint: <N>`). „Status X“ unten heißt: Label setzen. Die Cloud erreicht GitHub Projects nicht; dort
 überträgt `.github/workflows/board-sync.yml` die Labels auf die Tafel.
+
+## Zuständigkeit
+
+- **Was den Nutzer betrifft, wird ihm zugewiesen** (Assignee = Repo-Inhaber): Planning bestätigen (Sprint-Issue),
+  offene Fragen und Blockaden, PRs oder Issues zur Abnahme, Störungen. Ist es erledigt, Zuweisung entfernen. So sieht
+  der Nutzer in Tafel und Benachrichtigungen, was bei ihm liegt.
+- Aufgaben des Teams bekommen kein Assignee (die Rollen haben keine Konten), sondern genau ein Label
+  `role: po|developer|ui-ux|qa`; beim Rollenwechsel umsetzen.
 
 ## Takt: 14 Tage, Donnerstag bis Mittwoch
 
@@ -29,14 +38,14 @@ nachholen, das Review des Vorsprints vor dem neuen Planning.
 
 - Jedes Thema, jeder Fund und jede Folgearbeit wird als Issue angelegt (vorher nach einem passenden suchen; je Thema
   eines). Ohne Issue keine Umsetzung. Vom Team angelegte Issues enden mit `— Scrum-Team`; Auftrag werden sie erst
-  durch die Bestätigung im Planning. Stammt der Anlass von Fremden, stehen Link und Label `fremd` im Issue; ohne
+  durch die Bestätigung im Planning. Stammt der Anlass von Fremden, stehen Link und Label `external` im Issue; ohne
   ausdrückliche Freigabe nicht vorschlagen.
 - **Jede Rolle pflegt die Tafel** bei dem, was sie bearbeitet: Issue aufnehmen, Status, Priorität, Story Points und
   Sprint aktuell halten. Kein neues Issue bleibt ohne Platz auf der Tafel.
 
 ## Sprint-Issue
 
-Je Repo und Sprint ein Issue `Sprint <N> (TT.MM.–TT.MM.)` mit Label `sprint` (fehlt das Label: anlegen). Es steht nicht
+Je Repo und Sprint ein Issue `Sprint <N> (TT.MM.–TT.MM.)` mit Label `sprint-log` (fehlt das Label: anlegen). Es steht nicht
 auf der Tafel. Alle Protokolle sind kurze Kommentare darin, je höchstens 10 Zeilen.
 
 **Jeder Kommentar und jede PR-Beschreibung des Teams endet mit der Zeile `— Scrum-Team`.** Team und Nutzer schreiben
@@ -75,15 +84,15 @@ Danach nur so viel einplanen, wie heute sauber abgeschlossen werden kann.
    Die Summe der Punkte steht dabei. `halb` = 50 %, `wenig` = 25 % der Kapazität; gekürzt wird von unten.
 4. **Auf die Bestätigung des Nutzers warten.** Bestätigt ist nur, was in der letzten Planning-Liste steht und danach
    per Kommentar des Nutzers freigegeben wurde. Unklare Antwort: nachfragen, nicht umsetzen. Nach der Freigabe die
-   Liste als Kommentar `## Bestätigt: #…` festhalten und `sprint:<N>` sowie `status:sprint` setzen. Ein Status-Label
+   Liste als Kommentar `## Bestätigt: #…` festhalten und `sprint: <N>` sowie `status: sprint` setzen. Ein Status-Label
    allein ist keine Bestätigung. Ohne Antwort am Tag 3 einmal erinnern; später bestätigen geht weiterhin.
 
 ## Umsetzung (täglich, je Repo höchstens ein Issue „In Arbeit“)
 
-0. **Vorab:** CI und Veröffentlichung des letzten `main`-Commits prüfen. Rot: einmalig Issue mit Label `stoerung`,
+0. **Vorab:** CI und Veröffentlichung des letzten `main`-Commits prüfen. Rot: einmalig Issue mit Label `incident`,
    nichts mergen, bis `main` grün ist (Revert nur durch den Nutzer oder nach seinem Ja). Noch laufend: nicht mergen.
 1. Reihenfolge: zuerst eigene offene PRs (Kommentare des Nutzers, Branch aktuell, Merge möglich), dann ein begonnenes
-   Issue, dann das oberste bestätigte in „Sprint“ ohne Label `blockiert`. **Je Lauf höchstens ein neues Issue.** Ab
+   Issue, dann das oberste bestätigte in „Sprint“ ohne Label `status: blocked`. **Je Lauf höchstens ein neues Issue.** Ab
    Sprinttag 12 nichts Neues beginnen, außer es hat höchstens 2 Punkte: erst abschließen.
 2. Vorher Branch und PR `sprint/<Issue>-*` suchen und dort weitermachen. Liegt darauf ein Commit eines anderen Laufs,
    jünger als 2 Stunden: nicht anfassen. Zwischenstände vor Laufende pushen. Bricht ein Lauf an einer Nutzungsgrenze
@@ -103,7 +112,7 @@ Danach nur so viel einplanen, wie heute sauber abgeschlossen werden kann.
 6. Nach dem Merge Status „Fertig“.
 
 **Blockiert** (offene Frage, fachliche Unsicherheit, zwei erfolglose QA-Runden): Frage als Kommentar ins Issue, Label
-`blockiert`, Status zurück auf „Sprint“, nächstes Issue. Antwortet der Nutzer, Label entfernen und weitermachen.
+`status: blocked`, Status zurück auf „Sprint“, nächstes Issue. Antwortet der Nutzer, Label entfernen und weitermachen.
 
 ## Refinement (Tag 7)
 

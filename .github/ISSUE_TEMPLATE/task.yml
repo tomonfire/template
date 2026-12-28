@@ -1,7 +1,7 @@
 name: Aufgabe
 description: Technische Aufgabe, Refactoring oder Wartung.
 title: "chore: "
-labels: ["type: chore"]
+labels: ["task"]
 body:
   - type: textarea
     id: goal

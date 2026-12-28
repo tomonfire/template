@@ -1,8 +1,8 @@
 # Auto-label PRs by changed paths (actions/labeler v5 syntax).
-"type: docs":
+"documentation":
   - changed-files:
       - any-glob-to-any-file: ["**/*.md", "docs/**"]
-"type: ci":
+"ci":
   - changed-files:
       - any-glob-to-any-file: [".github/**", ".pre-commit-config.yaml"]
 "area: ai-tooling":
