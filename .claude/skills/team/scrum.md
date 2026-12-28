@@ -37,6 +37,25 @@ unter demselben Konto; nur ein Kommentar vom Konto des Repo-Inhabers **ohne** di
 Issue, Kommentar oder PR prüfen, ob es ihn schon gibt. Das Sprint-Issue legt der erste Lauf an, der keines findet
 (auch kein geschlossenes mit diesem Titel).
 
+## Token-Stand
+
+Vor Planning, Refinement und jedem Daily den Verbrauch lesen, soweit die Umgebung ihn liefert (Desktop-App:
+Werkzeug `get_usage` mit 5-Stunden- und Wochenfenster samt Rücksetzzeit; auch Warnungen zur Nutzungsgrenze zählen).
+Liefert sie nichts, „Verbrauch unbekannt“ notieren und nur nach Story Points planen. Nie Werte schätzen und als
+gemessen ausgeben.
+
+| Stand | Folge |
+|---|---|
+| Woche unter 70 % | normal |
+| Woche 70–85 % | Kapazität halbieren, nur Issues bis 3 Punkte beginnen |
+| Woche über 85 % | nichts Neues beginnen, nur abschließen |
+| 5-Stunden-Fenster über 80 % | in diesem Lauf nichts Neues beginnen |
+
+## Daily (Beginn jedes Laufs)
+
+Kommentar `## Daily` im Sprint-Issue, höchstens 3 Zeilen: erledigt seit gestern · heute · Blocker und Token-Stand.
+Danach nur so viel einplanen, wie heute sauber abgeschlossen werden kann.
+
 ## Planning (Tag 1)
 
 1. **Kapazität mit Blick auf die Token des Nutzers.** Ausgangswert: Story Points, die im letzten Sprint „Fertig“ wurden
@@ -82,7 +101,9 @@ Issue, Kommentar oder PR prüfen, ob es ihn schon gibt. Das Sprint-Issue legt de
 ## Refinement (Tag 7)
 
 Oberste Backlog-Issues im Umfang eines Sprints: Akzeptanzkriterien, Story Points, Prioritätsvorschlag; über 8 Punkte
-in mehrere Issues teilen. Laufenden Sprint nicht ändern. Kommentar `## Refinement`.
+in mehrere Issues teilen. Außerdem den Rest des Sprints neu bewerten: Token-Stand und Dazwischengekommenes
+(Störungen, neue dringende Issues). Passt der Rest nicht mehr, im Kommentar `## Refinement` vorschlagen, was
+zurückgestellt oder getauscht wird; geändert wird der Sprint erst nach Bestätigung des Nutzers.
 
 ## Review und Retro (Tag 14)
 
