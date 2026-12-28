@@ -101,7 +101,7 @@ add_view "Aktueller Sprint" "sprint:@current"
 if [ "$created" = true ]; then
   gql "$(jq -n --arg p "$project" --arg r "Backlog sind die Issues aus $REPO.
 
-- Sprint: $((SPRINT_DAYS / 7)) Wochen. Aus dem Backlog auswählen, Feld „Sprint“ setzen, Status „Sprint“.
+- Sprint: $((SPRINT_DAYS / 7)) Wochen. Aus dem Backlog auswählen, Feld \"Sprint\" setzen, Status \"Sprint\".
 - Status: Backlog → Sprint → In Arbeit → Review → Fertig
 - Priorität: Hoch, Mittel, Niedrig. Aufwand in Story Points (1, 2, 3, 5, 8).
 - Fertig heißt: gemergt, Prüfungen grün, Doku aktuell, Issue geschlossen." '{
