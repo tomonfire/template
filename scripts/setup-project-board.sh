@@ -4,10 +4,10 @@
 #
 #   ./scripts/setup-project-board.sh              # current repo
 #   ./scripts/setup-project-board.sh owner/repo
-#   TITLE="My Board" SPRINT_DAY=3 SPRINT_DAYS=14 ./scripts/setup-project-board.sh
+#   TITLE="My Board" SPRINT_DAY=4 SPRINT_DAYS=14 ./scripts/setup-project-board.sh
 #
 # Status: Backlog, Sprint, In Arbeit, Review, Fertig. Fields: Priorität, Story Points, Sprint.
-# Views: Backlog (table), Board, Aktueller Sprint. Sprints: 2 weeks, change on Wednesday.
+# Views: Backlog (table), Board, Aktueller Sprint. Sprints: 2 weeks, Thursday to Wednesday.
 #
 # Requires: gh with the "project" scope (gh auth refresh -s project), jq.
 set -euo pipefail
@@ -18,7 +18,7 @@ command -v jq >/dev/null || { echo "jq is required" >&2; exit 1; }
 REPO="${1:-$(gh repo view --json nameWithOwner -q .nameWithOwner)}"
 OWNER="${REPO%%/*}"
 TITLE="${TITLE:-${REPO#*/}}"
-SPRINT_DAY="${SPRINT_DAY:-3}"   # ISO weekday: 1 = Monday … 3 = Wednesday
+SPRINT_DAY="${SPRINT_DAY:-4}"   # ISO weekday of the first sprint day: 1 = Monday … 4 = Thursday
 SPRINT_DAYS="${SPRINT_DAYS:-14}"
 
 gh project list --owner "$OWNER" --limit 1 >/dev/null 2>&1 \

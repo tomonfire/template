@@ -6,7 +6,7 @@ Einstieg: [QUICKSTART](../QUICKSTART.md) · Regeln für KI-Agenten: [AGENTS.md](
 ## Ablauf
 
 1. Jede Änderung als Issue beschreiben (oder mit `/team` eine Anforderung erstellen lassen) und auf die Scrum-Tafel
-   setzen. Sprints dauern 2 Wochen und wechseln mittwochs (siehe [AGENTS.md](../AGENTS.md)).
+   setzen. Sprints dauern 2 Wochen (Donnerstag bis Mittwoch) (siehe [AGENTS.md](../AGENTS.md)).
 2. Branch von `main` anlegen, z. B. `feat/login`, `fix/leere-eingabe`, `docs/anleitung`.
 3. Commits und PR-Titel nach [Conventional Commits](https://www.conventionalcommits.org/):
    `feat: …` (neue Funktion), `fix: …` (Fehler), `docs: …`, `chore: …`.

@@ -1,0 +1,35 @@
+name: Board-Sync
+
+# Mirrors the Scrum labels of issues onto the GitHub Project, so cloud agents (which cannot reach Projects)
+# can keep the board current. Needs the secret PROJECT_TOKEN (classic token with repo and project).
+
+on:
+  issues:
+    types: [opened, labeled, unlabeled, closed, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: board-sync-${{ github.event.issue.number || 'all' }}
+
+jobs:
+  sync:
+    name: Sync board
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.user.login == github.repository_owner
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Secret PROJECT_TOKEN fehlt, Tafel nicht aktualisiert."
+            exit 0
+          fi
+          python3 .github/scripts/board_sync.py "$GITHUB_REPOSITORY" "$ISSUE"

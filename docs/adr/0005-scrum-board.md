@@ -13,8 +13,8 @@ Gearbeitet wird agil nach Scrum, die Issues sind das Backlog. GitHub kopiert bei
 ## Entscheidung
 
 `scripts/setup-project-board.sh` legt je Repo ein GitHub Project an: Status Backlog, Sprint, In Arbeit, Review, Fertig;
-Felder Priorität, Story Points, Sprint; Ansichten Backlog, Board, Aktueller Sprint; 2-Wochen-Sprints mit Wechsel am
-Mittwoch. Es läuft bei der Einrichtung mit (`setup-github.sh`, `bootstrap.sh`) und lässt sich beliebig oft ausführen.
+Felder Priorität, Story Points, Sprint; Ansichten Backlog, Board, Aktueller Sprint; 2-Wochen-Sprints von Donnerstag
+bis Mittwoch. Es läuft bei der Einrichtung mit (`setup-github.sh`, `bootstrap.sh`) und lässt sich beliebig oft ausführen.
 
 ## Konsequenzen
 
