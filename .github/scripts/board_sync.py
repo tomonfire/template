@@ -1,13 +1,14 @@
 """Mirrors the Scrum labels of issues onto the repository's GitHub Project.
 
-Labels: status:backlog|sprint|in-arbeit|review, prio:hoch|mittel|niedrig, sp:<n>, sprint:<n>.
+Labels: "status: backlog|sprint|in progress|review", "priority: high|medium|low", "sp: <n>", "sprint: <n>".
 A closed issue is "Fertig". Usage: board_sync.py owner/repo [issue number]. Needs GH_TOKEN with repo + project.
 """
 import json
 import subprocess
 import sys
 
-STATUS = {"backlog": "Backlog", "sprint": "Sprint", "in-arbeit": "In Arbeit", "review": "Review"}
+STATUS = {"backlog": "Backlog", "sprint": "Sprint", "in progress": "In Arbeit", "review": "Review"}
+PRIORITY = {"high": "Hoch", "medium": "Mittel", "low": "Niedrig"}
 
 
 def gql(query, **variables):
@@ -39,16 +40,16 @@ def main():
                         o=owner, n=name)["repository"]["issues"]["nodes"]
     for issue in issues:
         labels = [label["name"] for label in issue["labels"]["nodes"]]
-        if "sprint" in labels:  # protocol issue of a sprint, not a backlog item
+        if "sprint-log" in labels:  # protocol issue of a sprint, not a backlog item
             continue
-        values = dict(label.split(":", 1) for label in labels if ":" in label)
+        values = dict(label.split(": ", 1) for label in labels if ": " in label)
         item = gql("mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id "
                     'fieldValueByName(name:"Status"){__typename}}}}', p=project["id"], c=issue["id"])["addProjectV2ItemById"]["item"]
         updates = {}
         status = "Fertig" if issue["state"] == "CLOSED" else STATUS.get(values.get("status", ""))
         if not status and not item["fieldValueByName"]:
             status = "Backlog"
-        for field, wanted in (("Status", status), ("Priorität", values.get("prio", "").capitalize())):
+        for field, wanted in (("Status", status), ("Priorität", PRIORITY.get(values.get("priority", "")))):
             option = next((o for o in fields.get(field, {}).get("options", []) if o["name"] == wanted), None)
             if option:
                 updates[field] = {"singleSelectOptionId": option["id"]}

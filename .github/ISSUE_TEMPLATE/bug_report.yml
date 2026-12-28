@@ -1,7 +1,7 @@
 name: Bug melden
 description: Etwas funktioniert nicht wie erwartet.
 title: "fix: "
-labels: ["type: bug", "status: triage"]
+labels: ["bug", "status: triage"]
 body:
   - type: textarea
     id: description
