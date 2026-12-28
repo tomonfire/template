@@ -33,17 +33,17 @@ def main():
     issue_fields = "id number state labels(first:40){nodes{name}}"
     if number:
         issues = [gql("query($o:String!,$n:String!,$i:Int!){repository(owner:$o,name:$n){issue(number:$i){%s}}}" % issue_fields,
-                      o=owner, n=name, i=number)["repository"]["issue"]]
+                        o=owner, n=name, i=number)["repository"]["issue"]]
     else:
         issues = gql("query($o:String!,$n:String!){repository(owner:$o,name:$n){issues(first:100,states:OPEN){nodes{%s}}}}" % issue_fields,
-                     o=owner, n=name)["repository"]["issues"]["nodes"]
+                        o=owner, n=name)["repository"]["issues"]["nodes"]
     for issue in issues:
         labels = [label["name"] for label in issue["labels"]["nodes"]]
         if "sprint" in labels:  # protocol issue of a sprint, not a backlog item
             continue
         values = dict(label.split(":", 1) for label in labels if ":" in label)
         item = gql("mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id "
-                   'fieldValueByName(name:"Status"){__typename}}}}', p=project["id"], c=issue["id"])["addProjectV2ItemById"]["item"]
+                    'fieldValueByName(name:"Status"){__typename}}}}', p=project["id"], c=issue["id"])["addProjectV2ItemById"]["item"]
         updates = {}
         status = "Fertig" if issue["state"] == "CLOSED" else STATUS.get(values.get("status", ""))
         if not status and not item["fieldValueByName"]:
@@ -57,7 +57,7 @@ def main():
         if "Sprint" in fields and values.get("sprint"):
             config = fields["Sprint"]["configuration"]
             match = next((i for i in config["iterations"] + config["completedIterations"]
-                          if i["title"] == "Sprint " + values["sprint"]), None)
+                            if i["title"] == "Sprint " + values["sprint"]), None)
             if match:
                 updates["Sprint"] = {"iterationId": match["id"]}
         for field, value in updates.items():
