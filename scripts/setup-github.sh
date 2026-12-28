@@ -42,7 +42,7 @@ gh api -X PATCH "repos/$REPO" --silent \
   -F is_template="$TEMPLATE" \
   -F has_issues=true \
   -F has_wiki=false \
-  -F has_projects=false \
+  -F has_projects=true \
   -F has_discussions=true \
   -F allow_squash_merge=true \
   -F allow_merge_commit=false \
@@ -122,6 +122,10 @@ else
   echo "    yq not found – labels will be synced by the 'Sync labels' workflow on the next push to main"
   echo "    (or run it manually: gh workflow run labels.yml --repo $REPO)"
 fi
+
+step "Scrum board (GitHub Project)"
+"$ROOT/scripts/setup-project-board.sh" "$REPO" \
+  || echo "    (skipped – run: gh auth refresh -s project && ./scripts/setup-project-board.sh $REPO)"
 
 cat <<NOTE
 
