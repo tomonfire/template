@@ -44,8 +44,15 @@ gh auth login
 Bei den Fragen wählst du nacheinander **GitHub.com**, **HTTPS**, **Y** und **Login with a web browser**.
 Kopiere den angezeigten Code, drücke Enter und bestätige im Browser.
 
+**Scrum-Tafel:** Dafür braucht die Anmeldung zusätzlich das Recht für Projekte. Einmal ausführen und im Browser bestätigen:
+
+```bash
+gh auth refresh -s project
+```
+
 **d) GitHub einrichten.** Damit überträgst du die **Einstellungen**: Schutzregeln, Webseiten-Hosting,
-Vorschau/Staging/Produktion, Sicherheit und Labels. GitHub kopiert sie beim Template nicht mit.
+Vorschau/Staging/Produktion, Sicherheit, Labels und die
+Scrum-Tafel (Backlog, Board, Aktueller Sprint; 2-Wochen-Sprints ab Mittwoch). GitHub kopiert sie beim Template nicht mit.
 
 ```bash
 ./scripts/setup-github.sh
@@ -87,7 +94,8 @@ Idee ──► /team ──► Pull Request ──► Vorschau ansehen ──►
 | Live-Version            | `https://<dein-name>.github.io/<repo>/`                            |
 | Alle Versionen          | Repo-Seite → **Releases**                                          |
 | Was gerade läuft        | Repo-Seite → **Actions**                                           |
-| Aufgaben und Ideen      | Repo-Seite → **Issues**                                            |
+| Aufgaben und Ideen      | Repo-Seite → **Issues** (Backlog)                                  |
+| Sprint und Board        | Repo-Seite → **Projects**                                          |
 
 ## Wenn etwas hakt
 

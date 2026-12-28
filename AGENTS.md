@@ -34,7 +34,9 @@ Jeder Stack hat dieselben Befehle, egal welche Programmiersprache:
 Agil nach Scrum, die GitHub-Issues sind das Backlog:
 
 - Jedes Thema wird als Issue eingetragen (vorhandenes passendes nutzen, sonst neu anlegen; je Thema ein Issue). Ohne Issue keine Umsetzung.
-- Sprints werden aus den offenen Issues geplant.
+- Jedes Repo hat eine Scrum-Tafel (GitHub Project, `./scripts/setup-project-board.sh`). Fehlt sie in einem neuen Projekt, zuerst anlegen.
+- Sprints: 2 Wochen, Wechsel mittwochs. Status: Backlog → Sprint → In Arbeit → Review → Fertig, mit „Priorität“ und „Story Points“ (1, 2, 3, 5, 8).
+- Neue Issues auf die Tafel setzen und den Status nachziehen. Fertig heißt: gemergt, Prüfungen grün, Doku aktuell, Issue geschlossen.
 - Der Pull Request verweist auf sein Issue (`Closes #…`); bei Teillieferungen `Refs #…` und den offenen Rest im Issue festhalten.
 
 ## Konventionen
