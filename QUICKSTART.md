@@ -52,7 +52,7 @@ gh auth refresh -s project
 
 **d) GitHub einrichten.** Damit überträgst du die **Einstellungen**: Schutzregeln, Webseiten-Hosting,
 Vorschau/Staging/Produktion, Sicherheit, Labels und die
-Scrum-Tafel (Backlog, Board, Aktueller Sprint; 2-Wochen-Sprints ab Mittwoch). GitHub kopiert sie beim Template nicht mit.
+Scrum-Tafel (Backlog, Board, Aktueller Sprint; 2-Wochen-Sprints ab Donnerstag). GitHub kopiert sie beim Template nicht mit.
 
 ```bash
 ./scripts/setup-github.sh

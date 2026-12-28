@@ -1,6 +1,6 @@
 ---
 name: team
-description: Runs a feature through the virtual team – requirements (anforderungen) → implementation (senior-developer, ui-ux-experte) → review (qa-reviewer) – with tight token budgets. Use when the user asks to build a feature, change or fix end to end, or types /team.
+description: Runs a feature through the virtual team – requirements (anforderungen) → implementation (senior-developer, ui-ux-experte) → review (qa-reviewer) – with tight token budgets. Use when the user asks to build a feature, change or fix end to end, or types /team. "/team sprint" runs the Scrum ceremonies and sprint work from the GitHub Projects board. "/team sprint" runs the Scrum ceremonies and sprint work from the GitHub Projects board.
 ---
 
 # /team – Feature mit dem virtuellen Team umsetzen
@@ -13,6 +13,18 @@ Rollen (Subagents in `.claude/agents/`):
 | Senior Developer     | `senior-developer` | Sonnet | Logik, Backend, Tests umsetzen               |
 | UI/UX-Experte        | `ui-ux-experte`    | Sonnet | Oberfläche, Texte, Barrierefreiheit          |
 | QA / Code Review     | `qa-reviewer`      | Sonnet | Diff gegen Kriterien prüfen, Tests laufen    |
+
+## Scrum-Modus
+
+Issues sind das Backlog, die Projekt-Tafel zeigt den Stand; alle Rollen pflegen beides. Bei `/team sprint` (und im
+zeitgesteuerten Lauf) zuerst [scrum.md](scrum.md) lesen und danach handeln: Planning, Umsetzung, Refinement, Review, Retro.
+Ein Feature ohne `sprint` läuft wie unten; auch dafür gibt es ein Issue auf der Tafel.
+
+## Scrum-Modus
+
+Issues sind das Backlog, die Projekt-Tafel zeigt den Stand; alle Rollen pflegen beides. Bei `/team sprint` (und im
+zeitgesteuerten Lauf) zuerst [scrum.md](scrum.md) lesen und danach handeln: Planning, Umsetzung, Refinement, Review, Retro.
+Ein Feature ohne `sprint` läuft wie unten; auch dafür gibt es ein Issue auf der Tafel.
 
 ## Ablauf
 
