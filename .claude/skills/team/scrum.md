@@ -74,6 +74,8 @@ gemessen ausgeben.
 | Woche über 85 % | nichts Neues beginnen, nur abschließen |
 | 5-Stunden-Fenster über 80 % | in diesem Lauf nichts Neues beginnen |
 
+Bei hohen Limits vorhandene Arbeit priorisieren; keine zusätzlichen Agenten starten, wenn der konkrete Auftrag direkt bearbeitet werden kann. Bestehende QA- und Merge-Grenzen gelten unverändert; offene Prüfungen sind kein erledigter Vorgang. Graphify-Abfragen aus `SKILL.md` verwenden, nicht den Voll-Report erneut laden.
+
 ## Daily (Beginn jedes Laufs)
 
 Kommentar `## Daily` im Sprint-Issue, höchstens 3 Zeilen: erledigt seit gestern · heute · Blocker und Token-Stand.
@@ -104,7 +106,7 @@ Danach nur so viel einplanen, wie heute sauber abgeschlossen werden kann.
 2. Vorher Branch und PR `sprint/<Issue>-*` suchen und dort weitermachen. Liegt darauf ein Commit eines anderen Laufs,
    jünger als 2 Stunden: nicht anfassen. Zwischenstände vor Laufende pushen. Bricht ein Lauf an einer Nutzungsgrenze
    ab, den Stand als Kommentar ins Issue schreiben, soweit noch möglich.
-3. Ablauf aus `SKILL.md` (anforderungen → Umsetzung → qa-reviewer), eigener Branch `sprint/<Issue>-<kurz>`.
+3. Ablauf aus `SKILL.md` (bestätigte Kriterien nutzen; nur erforderliche Rollen → QA), eigener Branch `sprint/<Issue>-<kurz>`.
 4. Pull Request mit `Closes #<Issue>` (Teillieferung: `Refs`), QA-Ergebnis in der Beschreibung, Status „Review“.
 5. **Selbst mergen (Squash)** nur, wenn alles zutrifft:
    - eigener PR von `sprint/*` zu einem bestätigten Issue dieses Sprints;
