@@ -8,6 +8,7 @@
   `anforderungen` (Sonnet), `senior-developer`, `ui-ux-experte`, `qa-reviewer` (Sonnet).
 - Der Skill `/graphify` liegt in `.claude/skills/graphify/`; Hooks in `.claude/settings.json` erinnern an `graphify query`.
 - Persönliche Einstellungen gehören in `.claude/settings.local.json` bzw. `CLAUDE.local.md` (beide gitignored).
+
 ## Token-Effizienz (Claude Code)
 
 - Sonnet mit mittlerem Denkaufwand ist Standard. Für fokussierte lesende Routine-Recherche nur bei Bedarf den Haiku-`repo-scout` nutzen; für komplexe Entscheidungen gezielt eskalieren.
