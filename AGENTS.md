@@ -91,3 +91,11 @@ Rules:
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 - If graphify-out/graph.json does not exist yet, build it with `/graphify .` once there is code to index.
+
+## Verbindliche Merge- und Fertig-Kriterien
+
+- Neue Features benötigen eine prüfbare Spezifikation in `docs/requirements/`. Bereits freigegebene Issue-Kriterien direkt übernehmen; keine zweite Anforderungsrunde ohne Grund. Bei kleinen Fixes genügt das bestätigte Issue als Prüfgrundlage, sofern keine strengere Projektregel gilt.
+- Vor jedem Merge das aktuelle PR-HEAD, gültige Akzeptanzkriterien und unabhängiges abgeschlossenes Review prüfen. Der Autor darf nicht selbst freigeben. Vorgeschriebene QA bleibt Pflicht; der Review muss den letzten Commit tatsächlich geprüft haben. Keine offenen Review-Befunde, keine ausstehenden oder veralteten Reviews.
+- Ein gestartetes natives Codex-Review erst abschließen lassen; Ergebnis und SHA prüfen. Nicht doppelt anstoßen. Falls kein unabhängiger Reviewer verfügbar ist, PR offen lassen; nur enthaltene Kontingente nutzen, keine Zusatzkosten.
+- Alle vorgeschriebenen CI-Prüfungen müssen auf dem aktuellen HEAD tatsächlich erfolgreich sein; fehlende Logs, fehlende oder ausstehende Prüfungen und Fehler blockieren den Merge. Lokale Tests sind zusätzlicher Nachweis, kein CI-Ersatz. Branch-Aktualität und weitere bestehende Merge-/Freigaberegeln beachten. Keine Umgehung durch manuellen Merge.
+- Erst nach Merge, erfolgreicher erforderlicher CI/Veröffentlichung und aktueller Doku ist der Vorgang fachlich fertig. Bei Fehler oder fehlendem Nachweis offen lassen bzw. einen automatisch gesetzten Fertig-Status nachziehen und den Blocker dokumentieren.
