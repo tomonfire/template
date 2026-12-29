@@ -110,15 +110,15 @@ Danach nur so viel einplanen, wie heute sauber abgeschlossen werden kann.
 4. Pull Request mit `Closes #<Issue>` (Teillieferung: `Refs`), QA-Ergebnis in der Beschreibung, Status „Review“.
 5. **Selbst mergen (Squash)** nur, wenn alles zutrifft:
    - eigener PR von `sprint/*` zu einem bestätigten Issue dieses Sprints;
-   - qa-reviewer hat genau den letzten Commit geprüft, ohne 🔴;
-   - mindestens eine Prüfung ist auf diesem Commit gelaufen, alle sind grün, Branch aktuell;
+   - qa-reviewer hat genau den letzten Commit geprüft, ohne 🔴 oder ausstehende Prüfung; unabhängiges Review des aktuellen HEAD ist abgeschlossen und ohne offene Befunde; ein bereits gestartetes natives Codex-Review ist fertig;
+   - mindestens eine Prüfung ist auf diesem Commit tatsächlich gelaufen, alle vorgeschriebenen Prüfungen sind grün, Branch aktuell; keine fehlenden, ausstehenden oder fehlgeschlagenen erforderlichen Prüfungen;
    - kein unbeantworteter Kommentar oder Review des Nutzers an PR oder Issue;
    - nicht berührt: `.github/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`, `Makefile`, `scripts/`, Build-, Deploy- und
      Server-Konfiguration, Abhängigkeiten, Secrets, Zugänge, Rechte; kein Test gelöscht oder abgeschwächt.
 
    Trifft etwas nicht zu oder fehlt qa-reviewer: nicht mergen, PR bleibt in „Review“ für den Nutzer. Ein Merge geht
-   live: danach CI und Veröffentlichung prüfen; bei Fehler im Sprint-Issue melden und nichts weiter mergen.
-6. Nach dem Merge Status „Fertig“.
+   live: danach CI und Veröffentlichung prüfen; bei Fehler im Sprint-Issue melden, Issue offen lassen und nichts weiter mergen.
+6. Status „Fertig“ erst nach Merge, erfolgreich nachgewiesener erforderlicher CI und Veröffentlichung sowie aktueller Doku. Bei fehlendem Nachweis „Review“ und ggf. ein automatisch geschlossenes Issue wieder öffnen.
 
 **Blockiert** (offene Frage, fachliche Unsicherheit, zwei erfolglose QA-Runden): Frage als Kommentar ins Issue, Label
 `status: blocked`, Status zurück auf „Sprint“, nächstes Issue. Antwortet der Nutzer, Label entfernen und weitermachen.

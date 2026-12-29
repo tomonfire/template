@@ -22,19 +22,21 @@ Ein Feature ohne `sprint` läuft wie unten; auch dafür gibt es ein Issue auf de
 
 ## Ablauf
 
-1. **Anforderungen:** Bereits bestätigte und prüfbare Akzeptanzkriterien aus dem Issue wiederverwenden. Nur bei neuer komplexer/unklarer Anforderung `anforderungen` aufrufen; bei klarer kleiner Aufgabe reicht der bestehende Auftrag. Rückfragen an den Nutzer weitergeben
-   und die Antworten zurückspielen. Ergebnis: Issue-Kriterien oder Pfad zu `docs/requirements/NNNN-*.md`.
-2. **Kurz bestätigen lassen:** Dem Nutzer Ziel + Akzeptanzkriterien in max. 5 Zeilen zeigen. Erst nach OK weiter.
-   (Bei kleinen, eindeutigen Aufgaben darf dieser Schritt entfallen.)
-3. **Umsetzen** laut Abschnitt „Aufteilung“ der Spezifikation:
+1. **Anforderungen:** Neue Features benötigen eine Spezifikation in `docs/requirements/NNNN-*.md` mit Ziel, Akzeptanzkriterien, Nicht im Umfang und Aufteilung. Eine vorhandene passende Spezifikation weiterverwenden; bestätigte Issue-Kriterien direkt in die Spezifikation übernehmen, ohne erneuten Aufruf von `anforderungen`. Nur bei komplexen oder unklaren Anforderungen diese Rolle aufrufen und Rückfragen klären. Bei kleinen Fixes genügt das bestätigte Issue, sofern keine strengere Projektregel gilt. Ergebnis: Spezifikationspfad (Feature) oder Issue-Schlüssel mit konkreten Kriterien (kleiner Fix).
+2. **Kurz bestätigen lassen:** Noch nicht bestätigte Ziele und Kriterien in max. 5 Zeilen zeigen. Erst nach OK weiter; bereits bestätigte unveränderte Kriterien nicht erneut bestätigen lassen. Bei direkt beauftragten kleinen eindeutigen Fixes reicht der Auftrag.
+3. **Umsetzen** laut Abschnitt „Aufteilung“ der Spezifikation oder bei kleinem Fix laut bestätigtem Issue:
    - Logik/Backend → `senior-developer`, Oberfläche → `ui-ux-experte`.
    - Nur tatsächlich benötigte Spezialisten einsetzen; UI/UX nur bei UI-Änderungen. Parallel nur unabhängige Pakete (maximal zwei aktive Spezialisten), sonst nacheinander.
    - Jedem Agent nur Issue-/Spezifikationspfad, Paketnummern und konkrete Graphify-Fundstellen übergeben. Nie gesamte Dateiinhalte kopieren.
-4. **Review:** `qa-reviewer` mit dem Spezifikationspfad aufrufen.
+4. **Review:** `qa-reviewer` mit Spezifikationspfad bzw. bei kleinem Fix mit Issue-Schlüssel und bestätigten Kriterien aufrufen. Prüfung zum endgültigen PR-HEAD belegen; offene Befunde und fehlende Prüfungen sperren den Merge.
    - 🔴-Befunde → an den zuständigen Agent zurück (nur die Befunde übergeben). **Maximal 2 Runden**,
      danach dem Nutzer die offenen Punkte nennen statt weiter zu iterieren.
 5. **Abschluss:** Dem Nutzer in max. 8 Zeilen berichten: was gebaut wurde, welche Kriterien erfüllt sind,
    was offen ist. Commit-Message nach Conventional Commits vorschlagen.
+
+## Merge und Abschluss
+
+Vor dem Merge die verbindlichen Kriterien in [AGENTS.md](../../../AGENTS.md) prüfen: unabhängiger Review des aktuellen HEAD abgeschlossen, keine offenen Befunde, alle erforderlichen CI-Prüfungen erfolgreich, alle bestehenden Freigaben vorhanden. Falls natives Codex-Review läuft, auf das Ergebnis warten; keinen doppelten Lauf starten. Ein Merge allein ist noch kein Beleg für Fertigstellung.
 
 ## Token-Regeln für alle Beteiligten
 
